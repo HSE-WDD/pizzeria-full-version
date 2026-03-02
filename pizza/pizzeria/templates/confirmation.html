@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Your selection was added to the cart!</h2>
+    <p>{{ pizza_name }}</p>
+    <p>{{ quantity }} @ ${{ price_of_pizza }} = ${{ cost }}</p>
+    {% if instructions %}
+    <p>Special Instructions: {{ instructions }}</p>
+    {% endif %}
+    <div>
+        <p>
+            <a href="/order" role="button" class="primary">Order More...</a>
+            <a href="/cart" role="button" class="outline">Checkout <i class="fas fa-cart-arrow-down"></i></a>
+        </p>
+    </div>
+
+
+{% endblock %}

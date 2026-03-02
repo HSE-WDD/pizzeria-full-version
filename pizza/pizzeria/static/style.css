@@ -1,0 +1,44 @@
+nav{
+    padding-inline: 1.5rem;
+}
+
+.menu-item{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    gap:1.5rem;
+}
+.item-price{
+    margin-left: auto;
+    margin-bottom: 0;
+}
+.item-name{
+    margin-bottom: 0;
+    font-size: 1.1rem;
+}
+.item-description{
+    padding-left:1rem;
+}
+.special-item{
+    font-weight: 900;
+    color: #FF3830;
+}
+.pizza-order-form{
+    width: 75%;
+    max-width: 800px;
+    margin:1rem auto;
+}
+.cart-item{
+    display:flex;
+    gap:1rem;
+    justify-content:flex-start;
+    align-items:center;
+}
+.cart-total{
+    text-align:right;
+    font-weight:800;
+    font-size:1.2rem;
+}
+.cart-cost{
+    margin-left:auto;
+}

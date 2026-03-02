@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div>
+        <img src="{{ url_for('static', filename='pizza-logo.png') }}" alt="the fishel pizzeria logo">
+    </div>
+    <h1>Edit this Order <i class="fas fa-pizza-slice"></i>!</h1>
+    <form class="pizza-order-form" action="/edit/{{ cart_index }}" method="post">
+        <div>
+            <label for="item-name">Choose an item from the menu:</label>
+            <select id="item-name" name="item-name">
+                <option value="" selected disabled>Choose an item</option>
+                {% for item in items %}
+                <option value="{{ loop.index0 }}"
+                {% if loop.index0 == cart_item.pizza_index %}
+                selected
+                {% endif %}
+                >{{item.item}}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="quantity">Quantity:</label>
+            <input type="number"
+                   id="quantity"
+                   name="quantity"
+                   value="{{ cart_item.quantity }}"
+                   min="0" max="100"
+            >
+        </div>
+        <div>
+            <label for="instructions">Any special instructions:</label>
+            <textarea id="instructions" name="instructions"
+                      placeholder="Any thing you want us to know for you order?">{{ cart_item.instructions }}</textarea>
+        </div>
+        <div>
+            <button type="submit">Update Order <i class="fas fa-pencil-alt"></i></button>
+        </div>
+    </form>
+
+
+{% endblock %}

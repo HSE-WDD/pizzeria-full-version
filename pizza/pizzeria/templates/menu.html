@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>Our Fabulous Menu!</h1>
+    <div class="menu-display">
+        {% for item in items %}
+            <details name="menu-item">
+                <summary class="menu-item">
+                    <h3 class="item-name">
+                        {% if item.on_special %}
+                        <i class="fas fa-pizza-slice special-item"></i>
+                        {% endif %}
+                        {{ item.item }}
+                    </h3>
+                    <p class="item-price">${{ "%.2f" | format(item.price | float) }}</p>
+                </summary>
+                <p class="item-description">{{ item.description }}</p>
+            </details>
+        {% endfor %}
+    </div>
+
+{% endblock %}

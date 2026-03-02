@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <img src="{{ url_for('static', filename='pizza-logo.png') }}" alt="fishel pizzeria logo">
+    <h2>Your cart</h2>
+    {% for item in cart_items %}
+    <div class="cart-item">
+        <p><a href="/edit/{{loop.index0}}"><i class="far fa-edit"></i></a></p>
+        <p>{{ item.get('quantity') }}</p>
+        <p>{{ menu_items[item.pizza_index].get('item') }}
+            {% if item.instructions %} * {% endif %}
+        </p>
+        <p class="cart-cost">${{ "%.2f" | format(item.cost | float) }}</p>
+    </div>
+    {% endfor %}
+    <div>
+        <p class="cart-total">Total Cost ${{ total_cost }}</p>
+    </div>
+{% endblock %}
